@@ -15,6 +15,13 @@ function main(): void {
   if (LINE.includes("\n") || LINE.includes("\r")) {
     throw new Error("line must be a single line");
   }
+  // The brief's four beats, guarded so a careless edit cannot drop one:
+  // the light speaking, the named leftover, the mumbled excuse, the blame.
+  for (const beat of ["Fridge light", "pork dumpling", "rent includes snacks", "blame his girlfriend"]) {
+    if (!LINE.includes(beat)) {
+      throw new Error(`line is missing its beat: ${beat}`);
+    }
+  }
   mkdirSync("/output", { recursive: true });
   writeFileSync("/output/entry.txt", LINE, "utf8");
 }
